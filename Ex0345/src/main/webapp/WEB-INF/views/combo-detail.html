@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết Siêu Combo</title>
+</head>
+<body>
+<h2>Chi tiết Siêu Combo</h2>
+<p th:if="${success}" th:text="${success}"></p>
+<p><strong>Tên combo:</strong> <span th:text="${combo.name}"></span></p>
+<p><strong>Danh sách món:</strong></p>
+<ul>
+    <li th:each="item : ${combo.itemList}" th:text="${item}"></li>
+</ul>
+<p><strong>Đường dẫn banner:</strong> <span th:text="${combo.bannerPath}"></span></p>
+<p><a th:href="@{/combos/new}">Tạo combo mới</a></p>
+</body>
+</html>
+

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Siêu Combo</title>
+</head>
+<body>
+<h2>Tạo Siêu Combo</h2>
+<p th:if="${error}" th:text="${error}"></p>
+<form th:action="@{/combos}" method="post" enctype="multipart/form-data">
+    <div>
+        <label for="name">Tên combo</label>
+        <input id="name" type="text" name="name" th:value="${name}" required>
+    </div>
+    <div>
+        <p>Chọn món ăn</p>
+        <div th:each="item : ${items}">
+            <label>
+                <input type="checkbox" name="itemList" th:value="${item}" th:checked="${selectedItems != null and #lists.contains(selectedItems, item)}">
+                <span th:text="${item}"></span>
+            </label>
+        </div>
+    </div>
+    <div>
+        <label for="banner">Banner</label>
+        <input id="banner" type="file" name="banner">
+    </div>
+    <button type="submit">Lưu combo</button>
+</form>
+</body>
+</html>
+
